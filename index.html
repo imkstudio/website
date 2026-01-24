@@ -1,62 +1,363 @@
 <!doctype html>
-<html>
+<html lang="en">
     <head>
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>imk studio | link hub</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+        <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+        <style>
+            :root {
+                --bg: #05070d;
+                --panel: rgba(255, 255, 255, 0.06);
+                --card: rgba(255, 255, 255, 0.08);
+                --text: #f5f7fb;
+                --muted: #b7c1d9;
+                --accent: #a8ff60;
+                --accent-2: #6ad6ff;
+                --border: rgba(255, 255, 255, 0.14);
+                --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                font-family: "Space Grotesk", "Segoe UI", sans-serif;
+                color: var(--text);
+                background: radial-gradient(circle at 20% 20%, rgba(168, 255, 96, 0.08), transparent 32%),
+                    radial-gradient(circle at 80% 30%, rgba(106, 214, 255, 0.12), transparent 38%),
+                    linear-gradient(135deg, #05070d 0%, #0c1221 50%, #090b14 100%);
+                position: relative;
+                overflow-x: hidden;
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background: url("./logo.svg") center/contain no-repeat;
+                opacity: 0.2;
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            .halo {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 110%, rgba(168, 255, 96, 0.12), transparent 40%),
+                    radial-gradient(circle at 10% 10%, rgba(106, 214, 255, 0.16), transparent 30%);
+                opacity: 0.8;
+                filter: blur(40px);
+                z-index: 1;
+            }
+
+            .page {
+                position: relative;
+                z-index: 2;
+                isolation: isolate;
+                max-width: 960px;
+                margin: 0 auto;
+                padding: 48px 24px 180px;
+            }
+
+            header {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                padding: 28px;
+                margin-bottom: 28px;
+                background: var(--panel);
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                backdrop-filter: blur(10px);
+                box-shadow: var(--shadow);
+            }
+
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 8px 14px;
+                font-size: 13px;
+                letter-spacing: 0.4px;
+                text-transform: uppercase;
+                color: var(--muted);
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid var(--border);
+                border-radius: 999px;
+                width: fit-content;
+            }
+
+            .badge span {
+                display: inline-block;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, var(--accent), var(--accent-2));
+                box-shadow: 0 0 0 6px rgba(168, 255, 96, 0.12);
+            }
+
+            h1 {
+                margin: 0;
+                font-size: clamp(36px, 4vw, 52px);
+                letter-spacing: -0.8px;
+            }
+
+            .subtitle {
+                margin: 0;
+                color: var(--muted);
+                line-height: 1.5;
+                max-width: 720px;
+            }
+
+            .links {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                width: 100%;
+            }
+
+            .link-card {
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 20px 22px;
+                text-decoration: none;
+                color: var(--text);
+                background-color: var(--card);
+                background-image: var(
+                    --card-bg,
+                    radial-gradient(140% 120% at 20% 20%, rgba(168, 255, 96, 0.18), transparent 48%),
+                    linear-gradient(135deg, rgba(106, 214, 255, 0.14), rgba(168, 255, 96, 0.12))
+                );
+                background-size: 160% 160%;
+                background-position: 50% 50%;
+                background-blend-mode: screen;
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                min-height: 88px;
+                box-shadow: var(--shadow);
+                transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+            }
+
+            .link-card::before {
+                content: "";
+                position: absolute;
+                inset: -2px;
+                background: linear-gradient(120deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+                opacity: 0.65;
+                pointer-events: none;
+            }
+
+            .link-card * {
+                position: relative;
+                z-index: 1;
+            }
+
+            .link-card:hover {
+                transform: translateY(-2px);
+                border-color: rgba(168, 255, 96, 0.8);
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            }
+
+            .link-meta {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .link-title {
+                font-weight: 600;
+                letter-spacing: 0.2px;
+            }
+
+            .link-sub {
+                font-size: 13px;
+                color: var(--muted);
+            }
+
+            .pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px 10px;
+                border-radius: 999px;
+                border: 1px solid var(--border);
+                background: rgba(255, 255, 255, 0.04);
+                font-size: 12px;
+                color: var(--muted);
+            }
+
+            .arrow {
+                display: inline-flex;
+                width: 36px;
+                height: 36px;
+                align-items: center;
+                justify-content: center;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid var(--border);
+                color: var(--text);
+                font-weight: 600;
+            }
+
+            footer {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                padding: 14px 18px;
+                background: rgba(5, 7, 13, 0.85);
+                border-top: 1px solid var(--border);
+                backdrop-filter: blur(10px);
+                z-index: 10;
+            }
+
+            .footer-inner {
+                margin: 0 auto;
+                max-width: 960px;
+                color: var(--muted);
+                font-size: 14px;
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--muted);
+                opacity: 0.6;
+            }
+
+            @media (max-width: 640px) {
+                .page {
+                    padding: 28px 18px 48px;
+                }
+
+                header {
+                    padding: 22px;
+                }
+            }
+        </style>
     </head>
-    <style>
-        body,
-        html {
-            height: 100%;
-            margin: 0;
-        }
-
-        .bgimg {
-            background-image: url("/imk-stencil-grad.png");
-            height: 100%;
-            background-position: center;
-            background-size: cover;
-            position: relative;
-            color: white;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 25px;
-        }
-
-        .topleft {
-            position: absolute;
-            top: 0;
-            left: 16px;
-        }
-
-        .bottomleft {
-            position: absolute;
-            bottom: 0;
-            left: 16px;
-        }
-
-        .middle {
-            position: absolute;
-            top: 90%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            color: white;
-        }
-
-        hr {
-            margin: auto;
-            width: 40%;
-        }
-    </style>
     <body>
-        <div class="bgimg">
-            <div class="bottomleft">
-                <p></p>
-            </div>
-        </div>
-        <div class="middle">
-            <h1>COMING SOON</h1>
+        <div class="halo"></div>
+        <div class="page">
+            <header>
+                <div class="badge"><span></span> imk.studio</div>
+                <h1>imk studio</h1>
+                <p class="subtitle">
+                    Digital content studio operating print-on-demand brands and marketplaces. Explore our flagship
+                    Shopify experiences and social channels.
+                </p>
+                <div class="pill">amure.shop • amure.store</div>
+            </header>
+
+            <section class="links" aria-label="imk studio destinations">
+                <a
+                    class="link-card"
+                    href="https://amure.shop"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="--card-bg: linear-gradient(135deg, rgba(168, 255, 96, 0.28), rgba(106, 214, 255, 0.16)), radial-gradient(140% 120% at 15% 15%, rgba(168, 255, 96, 0.22), transparent 46%);"
+                >
+                    <div class="link-meta">
+                        <span class="link-title">Amure — Shopify</span>
+                        <span class="link-sub">Curated storefront at amure.shop</span>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+                <a
+                    class="link-card"
+                    href="https://amure.store"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="--card-bg: linear-gradient(135deg, rgba(106, 214, 255, 0.22), rgba(255, 184, 92, 0.18)), radial-gradient(120% 120% at 85% 20%, rgba(255, 255, 255, 0.08), transparent 48%);"
+                >
+                    <div class="link-meta">
+                        <span class="link-title">Amure — Store</span>
+                        <span class="link-sub">Expanded catalog at amure.store</span>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+                <a
+                    class="link-card"
+                    href="https://www.youtube.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="--card-bg: linear-gradient(135deg, rgba(255, 99, 99, 0.3), rgba(255, 184, 92, 0.18)), radial-gradient(120% 120% at 20% 30%, rgba(255, 255, 255, 0.08), transparent 50%);"
+                >
+                    <div class="link-meta">
+                        <span class="link-title">YouTube</span>
+                        <span class="link-sub">Studio drops, behind the scenes</span>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+                <a
+                    class="link-card"
+                    href="https://www.tiktok.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="--card-bg: linear-gradient(135deg, rgba(106, 214, 255, 0.26), rgba(255, 103, 163, 0.18)), radial-gradient(120% 120% at 80% 10%, rgba(255, 255, 255, 0.08), transparent 50%);"
+                >
+                    <div class="link-meta">
+                        <span class="link-title">TikTok</span>
+                        <span class="link-sub">Short-form launches and teasers</span>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+                <a
+                    class="link-card"
+                    href="https://www.instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="--card-bg: linear-gradient(135deg, rgba(255, 143, 107, 0.28), rgba(255, 231, 94, 0.2)), radial-gradient(130% 120% at 18% 20%, rgba(255, 103, 163, 0.16), transparent 50%);"
+                >
+                    <div class="link-meta">
+                        <span class="link-title">Instagram</span>
+                        <span class="link-sub">Visual drops and product previews</span>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+                <a
+                    class="link-card"
+                    href="https://www.facebook.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="--card-bg: linear-gradient(135deg, rgba(106, 214, 255, 0.26), rgba(58, 132, 255, 0.2)), radial-gradient(120% 120% at 15% 25%, rgba(255, 255, 255, 0.06), transparent 50%);"
+                >
+                    <div class="link-meta">
+                        <span class="link-title">Facebook</span>
+                        <span class="link-sub">Community updates and events</span>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </section>
+
+            <footer>
+                <div class="footer-inner">
+                    <span>imk studio</span>
+                    <div class="dot"></div>
+                    <span>amure.shop</span>
+                    <div class="dot"></div>
+                    <span>amure.store</span>
+                </div>
+            </footer>
         </div>
     </body>
 </html>
